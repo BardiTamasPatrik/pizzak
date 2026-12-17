@@ -78,11 +78,32 @@ namespace WpfApp9
                 tetel += "gombával, ";
                 ar += 300;
             }
-            if (kukorica.IsChecked == true)
+            if (PullP.IsChecked == true)
             {
-                tetel += "kukoricával, ";
-                ar += 300;
+                tetel += "Pulled porkkal, ";
+                ar += 600;
             }
+            if (Hagyma.IsChecked == true)
+            {
+                tetel += "Hagymával, ";
+                ar += 200;
+            }
+            if (Tonhal.IsChecked == true)
+            {
+                tetel += "Tonhallal, ";
+                ar += 500;
+            }
+            if (Ananász.IsChecked == true)
+            {
+                tetel += "Ananásszal, ";
+                ar += 1000;
+            }
+            if (MezCS.IsChecked == true)
+            {
+                tetel += "Mézes csirkével, ";
+                ar += 850;
+            }
+
 
             pizzak.Add(new Pizza(tetel, ar));
             kosar.ItemsSource = pizzak;

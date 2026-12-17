@@ -22,16 +22,26 @@
 
             <Label Content="Alap:" FontSize="20" FontWeight="Bold"/>
             <ComboBox x:Name="Alap" SelectedIndex="0" Width="150" Margin="5">
-                <ComboBoxItem Content="paradicsomos"/>
-                <ComboBoxItem Content="tejfölös"/>
+                <ComboBoxItem Content="Paradicsomos"/>
+                <ComboBoxItem Content="Tejfölös"/>
                 <ComboBoxItem Content="Csípős"/>
+                <ComboBoxItem Content="EXTRÉM Csípős"/>
+                <ComboBoxItem Content="Barbecue"/>
+                <ComboBoxItem Content="Sajtos"/>
+                <ComboBoxItem Content="Tzatiki"/>
+                <ComboBoxItem Content="Milánói Ragu"/>
+                <ComboBoxItem Content="Fokhagymás"/>
             </ComboBox>
 
             <Label Content="Feltétek:" FontSize="20" FontWeight="Bold"/>
             <CheckBox x:Name="sajt" Content="Extra sajt" Margin="5" Width="100"/>
             <CheckBox x:Name="szalami" Content="Szalámi" Margin="5" Width="100"/>
             <CheckBox x:Name="gomba" Content="Gomba" Margin="5" Width="100"/>
-            <CheckBox x:Name="kukorica" Content="Kukorica" Margin="5" Width="100"/>
+            <CheckBox x:Name="Ananász" Content="Ananász" Margin="5" Width="100"/>
+            <CheckBox x:Name="PullP" Content="Pulled pork" Margin="5" Width="100"/>
+            <CheckBox x:Name="hagyma" Content="Hagyma" Margin="5" Width="100"/>
+            <CheckBox x:Name="MezCS" Content="Mézes csirke" Margin="5" Width="100"/>
+            <CheckBox x:Name="Tonhal" Content="Tonhal" Margin="5" Width="100"/>
 
             <Button Content="Hozzáadás" Width="100" Margin="10" Click="hozzaad"/>
         </StackPanel>
