@@ -64,8 +64,13 @@ namespace WpfApp9
             }
 
             pizzak.Add(new Pizza(tetel));
-
             kosar.ItemsSource = pizzak;
+            kosar.Items.Refresh();
+        }
+        private void rendelesLead(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Rendelés leadva!");
+            pizzak.Clear();
             kosar.Items.Refresh();
         }
     }
