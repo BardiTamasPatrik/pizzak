@@ -29,6 +29,7 @@ namespace WpfApp9
             public Pizza(string pizzaadata)
             {
                 Pizzaadatai = pizzaadata;
+                this.Ár = ar;
             }
         }
         public List<Pizza> pizzak = new List<Pizza>();
@@ -39,14 +40,19 @@ namespace WpfApp9
             if (m27.IsChecked == true)
             {
                 tetel += "27cm-es pizza";
+                ar += 2000;
             }
             else if (m32.IsChecked == true)
             {
                 tetel += "32cm-es pizza";
+                ar += 3000;
             }
 
             else if (m50.IsChecked == true)
-            { tetel += "50cm-es pizza"; }
+            { tetel += "50cm-es pizza";
+                ar += 5000;
+
+            }
 
             else { tetel += "Nincs méret kiválasztva"; }
 
@@ -54,6 +60,7 @@ namespace WpfApp9
             if (sajt.IsChecked == true)
             {
                 tetel += "extra sajttal, ";
+                    ar += 300 ;
             }
 
             pizzak.Add(new Pizza(tetel));
