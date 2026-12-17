@@ -1,4 +1,4 @@
-﻿using System.Diagnostics.Eventing.Reader;
+﻿using System.Printing;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -10,7 +10,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace pizza
+namespace WpfApp9
 {
     /// <summary>
     /// Interaction logic for MainWindow.xaml
@@ -21,27 +21,45 @@ namespace pizza
         {
             InitializeComponent();
         }
-        private void hozzadas(object sender, RoutedEventArgs e)
+
+        public class Pizza
         {
-            String tetel = " ";
-            if (m27.IsChecked == true) 
-                tetel += "27cm-es pizza, ";
-            else if (m32.IsChecked == true) 
-                tetel += "32cm-es pizza, ";
-            else if (m50.IsChecked == true) 
-                tetel += "50cm-es pizza, ";
-            else
-                tetel += "Nincs meret kiválasztva, ";
-            pizzák.add(new Pizza(tetel));
+            public string Pizzaadatai { get; set; }
 
-            DataGrid.ItemsSource = pizzák;
-            DataGrid.ItemsSource.refresh();
-
+            public Pizza(string pizzaadata)
+            {
+                Pizzaadatai = pizzaadata;
+            }
         }
+        public List<Pizza> pizzak = new List<Pizza>();
 
-        private void Button_Click(object sender, RoutedEventArgs e)
+        private void hozzaad(object sender, RoutedEventArgs e)
         {
+            string tetel = "";
+            if (m27.IsChecked == true)
+            {
+                tetel += "27cm-es pizza";
+            }
+            else if (m32.IsChecked == true)
+            {
+                tetel += "32cm-es pizza";
+            }
 
+            else if (m50.IsChecked == true)
+            { tetel += "50cm-es pizza"; }
+
+            else { tetel += "Nincs méret kiválasztva"; }
+
+            tetel += " " + Alap.Text+"alap, ";
+            if (sajt.IsChecked == true)
+            {
+                tetel += "extra sajttal, ";
+            }
+
+            pizzak.Add(new Pizza(tetel));
+
+            kosar.ItemsSource = pizzak;
+            kosar.Items.Refresh();
         }
     }
 }

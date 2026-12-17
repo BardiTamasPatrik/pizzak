@@ -1,26 +1,37 @@
-﻿<Window x:Class="pizza.MainWindow"
+﻿<Window x:Class="WpfApp9.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:pizza"
+        xmlns:local="clr-namespace:WpfApp9"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Pizza rendelés" Height="800" Width="1000">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="300"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
+
         <StackPanel Grid.Column="0" Margin="5">
-            <Label Content="Pizza méret" FontSize="20" FontWeight="bold"></Label>
-            <StackPanel x:Name="meret" Orientation="horizontal" Margin="10">
-                <RadioButton x:Name="m27" Content="27cm" GroupName="meret" Margin="5 0"/>
-                <RadioButton Name="m32" Content="32cm" GroupName="meret" Checked="true" Margin="5 0"/>
+            <Label Content="Pizza méret" FontSize="20" FontWeight="Bold"/>
+            <StackPanel x:Name="meret" Orientation="Horizontal" Margin="10">
+                <RadioButton Name="m27" Content="27cm" GroupName="meret" Margin="5 0"/>
+                <RadioButton Name="m32" Content="32cm" GroupName="meret" IsChecked="true" Margin="5 0"/>
                 <RadioButton Name="m50" Content="50cm" GroupName="meret" Margin="5 0"/>
             </StackPanel>
-            
-            <Button Content="Hozzáadás" Width="100" Click="Button_Click"/>
+            <Label Content="Alap:" FontSize="20" FontWeight="bold"/>
+            <ComboBox x:Name="Alap" SelectedIndex="0" Width="150" Margin="5">
+                <ComboBoxItem Content="paradicsomos"/>
+                <ComboBoxItem Content="tejfölös"/>
+                <ComboBoxItem Content="paradicsomos"/>
+                <ComboBoxItem Content="Csípős"/>
+            </ComboBox>
+            <Label Content="Feltétek:" FontSize="20" FontWeight="bold"/>
+            <CheckBox x:Name="sajt" Content="Extra sajt" Margin="5" Width="100"/>
+
+            <Button Content="Hozzáadás" Width="100" Click="hozzaad"/>
         </StackPanel>
-        <DataGrid x:Name="dataGrid" Grid.Column="1"/>
+
+        <DataGrid x:Name="kosar" Grid.Column="1" />
     </Grid>
 </Window>
