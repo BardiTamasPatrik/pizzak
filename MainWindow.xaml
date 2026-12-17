@@ -19,23 +19,32 @@
                 <RadioButton Name="m32" Content="32cm" GroupName="meret" IsChecked="true" Margin="5 0"/>
                 <RadioButton Name="m50" Content="50cm" GroupName="meret" Margin="5 0"/>
             </StackPanel>
-            <Label Content="Alap:" FontSize="20" FontWeight="bold"/>
+
+            <Label Content="Alap:" FontSize="20" FontWeight="Bold"/>
             <ComboBox x:Name="Alap" SelectedIndex="0" Width="150" Margin="5">
                 <ComboBoxItem Content="paradicsomos"/>
                 <ComboBoxItem Content="tejfölös"/>
-                <ComboBoxItem Content="paradicsomos"/>
                 <ComboBoxItem Content="Csípős"/>
             </ComboBox>
-            <Label Content="Feltétek:" FontSize="20" FontWeight="bold"/>
-            <CheckBox x:Name="sajt" Content="Extra sajt" Margin="5" Width="100"/>
 
-            <Button Content="Hozzáadás" Width="100" Click="hozzaad"/>
+            <Label Content="Feltétek:" FontSize="20" FontWeight="Bold"/>
+            <CheckBox x:Name="sajt" Content="Extra sajt" Margin="5" Width="100"/>
+            <CheckBox x:Name="szalami" Content="Szalámi" Margin="5" Width="100"/>
+            <CheckBox x:Name="gomba" Content="Gomba" Margin="5" Width="100"/>
+            <CheckBox x:Name="kukorica" Content="Kukorica" Margin="5" Width="100"/>
+
+            <Button Content="Hozzáadás" Width="100" Margin="10" Click="hozzaad"/>
         </StackPanel>
-        
+
         <StackPanel Grid.Column="1">
-        <DataGrid x:Name="kosar" Grid.Column="1" Height="750"/>
-        <Button Content="Rendelés leadása" Margin="10" Width="150" Click="Leadva!"/>
+            <DataGrid x:Name="kosar" Height="700"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="Rendelés leadása" Margin="10" Width="150" Click="rendelesLead"/>
+                <Button Content="Pizza törlése" Margin="10" Width="150" Click="pizzaTorles"/>
+                <Button Content="Mégse rendelem meg" Margin="10" Width="150" Click="megse"/>
+                <Button Content="Összesen" Margin="10" Width="150" Click="osszesen"/>
+            </StackPanel>
         </StackPanel>
-        
+
     </Grid>
 </Window>
